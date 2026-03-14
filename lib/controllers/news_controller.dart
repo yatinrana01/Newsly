@@ -36,7 +36,7 @@ class NewsController extends GetxController {
       errorMessage.value = '';
 
       final newArticles = await _newsApiService.getTopHeadlines(
-        country: 'in',
+        country: 'us',
         page: currentPage.value,
         pageSize: pageSize,
         category: selectedCategory.value == 'general' ? null : selectedCategory.value,
@@ -53,6 +53,7 @@ class NewsController extends GetxController {
         currentPage.value++;
       }
     } catch (e) {
+      print('DEBUG: Exception in loadTopHeadlines: $e');
       hasError.value = true;
       errorMessage.value = 'Error: ${e.toString()}';
     } finally {

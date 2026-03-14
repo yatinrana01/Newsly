@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../controllers/news_controller.dart';
+import '../controllers/theme_controller.dart';
+import '../themes/app_colors.dart';
 import '../widgets/article_card.dart';
 import '../widgets/glassmorphic_widgets.dart';
 import 'article_detail_screen.dart';
@@ -51,20 +53,27 @@ class _HomeViewState extends State<HomeView> {
 
   @override
   Widget build(BuildContext context) {
+    final themeController = Get.find<ThemeController>();
+    
     return Scaffold(
-      backgroundColor: Colors.black,
       appBar: AppBar(
-        backgroundColor: Colors.black,
-        elevation: 0,
         title: const Text(
           'QuickNews',
           style: TextStyle(
             fontSize: 28,
             fontWeight: FontWeight.bold,
-            color: Colors.white,
           ),
         ),
         centerTitle: true,
+        actions: [
+          Obx(
+            () => IconButton(
+              icon: Icon(themeController.getThemeIcon()),
+              onPressed: () => themeController.toggleTheme(),
+              tooltip: 'Theme: ${themeController.getThemeLabel()}',
+            ),
+          ),
+        ],
       ),
       body: SafeArea(
         child: Column(
@@ -149,17 +158,17 @@ class _HomeViewState extends State<HomeView> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.error_outline,
-                              color: Colors.white,
+                              color: AppColors.primaryText,
                               size: 64,
                             ),
                             const SizedBox(height: 16),
                             Text(
                               newsController.errorMessage.value,
                               textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                color: Colors.white,
+                              style: TextStyle(
+                                color: AppColors.primaryText,
                                 fontSize: 16,
                               ),
                             ),
@@ -178,10 +187,10 @@ class _HomeViewState extends State<HomeView> {
                   if (newsController.articles.isEmpty) {
                     return RefreshIndicator(
                       onRefresh: () => newsController.refreshArticles(),
-                      child: const Center(
+                      child: Center(
                         child: Text(
                           'No news available',
-                          style: TextStyle(color: Colors.white),
+                          style: TextStyle(color: AppColors.primaryText),
                         ),
                       ),
                     );
@@ -218,7 +227,8 @@ class _HomeViewState extends State<HomeView> {
                                   article: article,
                                   tag: 'article_$index',
                                 ),
-                                transition: Transition.downToUp,
+                                transition: Transition.fadeIn,
+                                duration: const Duration(milliseconds: 350),
                               );
                             },
                           ),
@@ -238,25 +248,26 @@ class _HomeViewState extends State<HomeView> {
   Widget _buildCategoryChip(String label, bool isSelected, VoidCallback onTap) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          decoration: BoxDecoration(
-            color: isSelected ? Colors.blue.withOpacity(0.3) : Colors.grey[900],
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: isSelected
-                  ? Colors.blue.withOpacity(0.6)
-                  : Colors.white.withOpacity(0.2),
-              width: 1.5,
-            ),
-          ),
-          child: Text(
-            label,
-            style: TextStyle(
-              color: isSelected ? Colors.lightBlueAccent : Colors.white70,
-              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+      child: AnimatedScale(
+        scale: isSelected ? 1.05 : 1.0,
+        duration: const Duration(milliseconds: 300),
+        child: GestureDetector(
+          onTap: onTap,
+          child: GlassmorphicCard(
+            borderRadius: 20,
+            blur: 10,
+            opacity: isSelected ? 0.2 : 0.08,
+            backgroundColor: isSelected ? AppColors.primaryAccent : AppColors.primaryText,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            child: Center(
+              child: Text(
+                label,
+                style: TextStyle(
+                  color: isSelected ? AppColors.scaffoldBackground : AppColors.secondaryText,
+                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                  fontSize: 13,
+                ),
+              ),
             ),
           ),
         ),

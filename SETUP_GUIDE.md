@@ -1,11 +1,10 @@
 # QuickNews - Flutter News App
 
-A modern, high-performance news application for India built with Flutter. Features India news feeds, push notifications, glass morphism UI, and GetX state management.
+A modern, high-performance news application for India built with Flutter. Features India news feeds, glass morphism UI, and GetX state management.
 
 ## 🌟 Features
 
 - 📰 **India News Feed**: Real-time news from India
-- 🔔 **Push Notifications**: Get alerts for breaking news
 - 🎨 **Glass Morphism UI**: Modern frosted glass design with black theme
 - 🚀 **High Performance**: Optimized for speed with image caching and lazy loading
 - 📱 **Smooth Animations**: Hero transitions and page animations
@@ -45,21 +44,7 @@ NEWS_API_KEY=your_newsapi_key_here
 3. Copy your API key
 4. Add it to `.env` file
 
-### 4. Firebase Setup (Optional - for Push Notifications)
-
-**Android:**
-1. Go to Firebase Console
-2. Create a new project or use existing one
-3. Add Android app to Firebase
-4. Download `google-services.json`
-5. Place it in `android/app/`
-
-**iOS:**
-1. In Firebase Console, add iOS app
-2. Download `GoogleService-Info.plist`
-3. Add to Xcode project in `ios/Runner/`
-
-### 5. Run the App
+### 4. Run the App
 ```bash
 # Debug mode
 flutter run
@@ -77,7 +62,7 @@ flutter run -d <device_id>
 lib/
 ├── controllers/          # GetX controllers (business logic)
 ├── models/              # Data models
-├── services/            # API and notification services
+├── services/            # API services
 ├── views/               # UI screens
 ├── widgets/             # Reusable components
 ├── utils/               # Helper functions
@@ -146,11 +131,6 @@ Tap on any article card to see full details and read the complete article.
 - API timeout: 15 seconds
 - Search enabled: Yes
 
-### Notifications
-- FCM enabled for push notifications
-- Local notifications as fallback
-- Topic-based subscriptions
-
 ### Theme
 - Black minimal theme
 - Glass morphism effects
@@ -194,8 +174,6 @@ The app uses **NewsAPI.org** for news data.
 
 - API key stored in `.env` (not in code)
 - HTTPS for all requests
-- Firebase security rules
-- Proper permission handling
 - No sensitive data in logs
 
 ## 🐛 Troubleshooting
@@ -209,11 +187,6 @@ The app uses **NewsAPI.org** for news data.
 - Check internet connection
 - Verify image URLs are valid
 - Clear app cache: `flutter clean`
-
-### Notifications not working
-- Ensure Firebase is configured
-- Check notification permissions
-- Verify FCM token is generated
 
 ### Build errors
 ```bash
@@ -255,7 +228,6 @@ This project is open source and available under the MIT License.
 - [Flutter](https://flutter.dev) - Framework
 - [GetX](https://github.com/jonataslaw/getx) - State management
 - [NewsAPI](https://newsapi.org) - News data
-- [Firebase](https://firebase.google.com) - Push notifications
 
 ## 📈 Roadmap
 

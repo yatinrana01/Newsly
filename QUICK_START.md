@@ -5,22 +5,6 @@
 - [ ] Environment installed: Flutter SDK (^3.8.1)
 - [ ] Project dependencies installed: `flutter pub get`
 - [ ] `.env` file created with `NEWS_API_KEY`
-- [ ] Internet connection available
-
-## Optional: Firebase Setup (for Push Notifications)
-
-### Android
-- [ ] Firebase project created at console.firebase.google.com
-- [ ] Android app added to Firebase
-- [ ] `google-services.json` downloaded
-- [ ] `google-services.json` placed in `android/app/`
-
-### iOS
-- [ ] iOS app added to Firebase
-- [ ] `GoogleService-Info.plist` downloaded
-- [ ] `GoogleService-Info.plist` added to Xcode (ios/Runner/)
-- [ ] CocoaPods updated: `cd ios && pod install`
-
 ## Running the App
 
 ### Terminal Commands
@@ -166,14 +150,12 @@ Monitor your usage at: https://newsapi.org/account
 - [Flutter Docs](https://flutter.dev/docs)
 - [GetX Documentation](https://github.com/jonataslaw/getx)
 - [NewsAPI Docs](https://newsapi.org/docs)
-- [Firebase Docs](https://firebase.google.com/docs)
 
 ## Version Info
 
 - **App Version**: 1.0.0+1
 - **Flutter**: ^3.8.1
 - **GetX**: ^4.6.6
-- **Firebase**: ^14.6.6
 
 ---
 

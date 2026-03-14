@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:intl/intl.dart';
 import '../models/article.dart';
+import '../themes/app_colors.dart';
 import 'glassmorphic_widgets.dart';
 
 class ArticleCard extends StatelessWidget {
@@ -26,7 +27,7 @@ class ArticleCard extends StatelessWidget {
       borderRadius: 16,
       blur: 15,
       opacity: 0.08,
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.primaryText,
       padding: EdgeInsets.zero,
       onTap: onTap,
       child: ClipRRect(
@@ -40,25 +41,30 @@ class ArticleCard extends StatelessWidget {
               child: Container(
                 height: 180,
                 width: double.infinity,
-                color: Colors.grey[900],
+                color: AppColors.cardBackground,
                 child: CachedNetworkImage(
                   imageUrl: article.urlToImage,
                   fit: BoxFit.cover,
+                  fadeInDuration: const Duration(milliseconds: 300),
                   placeholder: (context, url) => Container(
-                    color: Colors.grey[800],
-                    child: const Center(
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        valueColor:
-                            AlwaysStoppedAnimation<Color>(Colors.white),
+                    color: AppColors.cardBackground,
+                    child: Center(
+                      child: SizedBox(
+                        width: 30,
+                        height: 30,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          valueColor:
+                              AlwaysStoppedAnimation<Color>(AppColors.primaryText),
+                        ),
                       ),
                     ),
                   ),
                   errorWidget: (context, url, error) => Container(
-                    color: Colors.grey[800],
-                    child: const Icon(
+                    color: AppColors.cardBackground,
+                    child: Icon(
                       Icons.broken_image,
-                      color: Colors.white,
+                      color: AppColors.secondaryText,
                       size: 50,
                     ),
                   ),
@@ -81,10 +87,10 @@ class ArticleCard extends StatelessWidget {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.blue.withOpacity(0.3),
+                          color: AppColors.primaryAccent.withOpacity(0.3),
                           borderRadius: BorderRadius.circular(6),
                           border: Border.all(
-                            color: Colors.blue.withOpacity(0.5),
+                            color: AppColors.primaryAccent.withOpacity(0.5),
                             width: 0.5,
                           ),
                         ),
@@ -92,8 +98,8 @@ class ArticleCard extends StatelessWidget {
                           article.source.length > 15
                               ? article.source.substring(0, 15) + '...'
                               : article.source,
-                          style: const TextStyle(
-                            color: Colors.lightBlueAccent,
+                          style: TextStyle(
+                            color: AppColors.primaryAccent,
                             fontSize: 11,
                             fontWeight: FontWeight.w500,
                           ),
@@ -101,8 +107,8 @@ class ArticleCard extends StatelessWidget {
                       ),
                       Text(
                         _formatDate(article.publishedAt),
-                        style: const TextStyle(
-                          color: Colors.white54,
+                        style: TextStyle(
+                          color: AppColors.secondaryText,
                           fontSize: 11,
                         ),
                       ),
@@ -112,8 +118,8 @@ class ArticleCard extends StatelessWidget {
                   // Title
                   Text(
                     article.title,
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: AppColors.primaryText,
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
                       height: 1.3,
@@ -126,7 +132,7 @@ class ArticleCard extends StatelessWidget {
                   Text(
                     article.description,
                     style: TextStyle(
-                      color: Colors.white70,
+                      color: AppColors.secondaryText,
                       fontSize: 12,
                       height: 1.4,
                     ),
@@ -140,7 +146,7 @@ class ArticleCard extends StatelessWidget {
                     child: Text(
                       'Read more →',
                       style: TextStyle(
-                        color: Colors.lightBlueAccent,
+                        color: AppColors.primaryAccent,
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                       ),
@@ -165,13 +171,13 @@ class ArticleShimmer extends StatelessWidget {
       borderRadius: 16,
       blur: 15,
       opacity: 0.08,
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.primaryText,
       padding: EdgeInsets.zero,
       child: Column(
         children: [
           Container(
             height: 180,
-            color: Colors.grey[800],
+            color: AppColors.cardBackground,
           ),
           Padding(
             padding: const EdgeInsets.all(12),
@@ -181,24 +187,24 @@ class ArticleShimmer extends StatelessWidget {
                 Container(
                   height: 12,
                   width: 100,
-                  color: Colors.grey[700],
+                  color: AppColors.cardBackground,
                 ),
                 const SizedBox(height: 8),
                 Container(
                   height: 14,
-                  color: Colors.grey[700],
+                  color: AppColors.cardBackground,
                 ),
                 const SizedBox(height: 8),
                 Container(
                   height: 14,
                   width: 200,
-                  color: Colors.grey[700],
+                  color: AppColors.cardBackground,
                 ),
                 const SizedBox(height: 8),
                 Container(
                   height: 12,
                   width: 80,
-                  color: Colors.grey[700],
+                  color: AppColors.cardBackground,
                 ),
               ],
             ),

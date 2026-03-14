@@ -15,7 +15,7 @@ class NewsApiService {
   }
 
   Future<List<Article>> getTopHeadlines({
-    String country = 'in',
+    String country = 'us',
     int page = 1,
     int pageSize = 20,
     String? category,
@@ -43,7 +43,6 @@ class NewsApiService {
           final List articlesJson = data['articles'] ?? [];
           return articlesJson
               .map((json) => Article.fromJson(json))
-              .where((article) => article.urlToImage.trim().isNotEmpty)
               .toList();
         } else {
           throw Exception('API Error: ${data['message']}');
@@ -86,7 +85,6 @@ class NewsApiService {
           final List articlesJson = data['articles'] ?? [];
           return articlesJson
               .map((json) => Article.fromJson(json))
-              .where((article) => article.urlToImage.trim().isNotEmpty)
               .toList();
         } else {
           throw Exception('API Error: ${data['message']}');

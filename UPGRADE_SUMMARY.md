@@ -1,7 +1,7 @@
 # QuickNews App - Upgrade Summary
 
 ## Overview
-The QuickNews app has been completely upgraded with modern Flutter best practices, improved UI/UX, and new features. The app now uses GetX for state management with MVC architecture, features a stunning glass morphism UI, and includes push notifications.
+The QuickNews app has been completely upgraded with modern Flutter best practices, improved UI/UX, and new features. The app now uses GetX for state management with MVC architecture and features a stunning glass morphism UI.
 
 ---
 
@@ -13,7 +13,7 @@ The QuickNews app has been completely upgraded with modern Flutter best practice
   - `lib/models/` - Data models
   - `lib/controllers/` - Business logic (NewsController)
   - `lib/views/` - UI screens
-  - `lib/services/` - API and notification services
+  - `lib/services/` - API services
   - `lib/widgets/` - Reusable UI components
   - `lib/utils/` - Utility functions
 
@@ -51,34 +51,20 @@ The QuickNews app has been completely upgraded with modern Flutter best practice
 - Improved typography and spacing
 - Better color contrast and readability
 
-### 4. **Push Notifications**
-- **Firebase Cloud Messaging (FCM)**: Real-time notifications
-- **Local Notifications**: Fallback for offline scenarios
-- **Notification Service**:
-  - Background message handling
-  - Foreground notification display
-  - Topic-based subscriptions
-  - Permission handling
-
-**Subscribe to Topics:**
-- India news updates
-- Breaking news alerts
-- Category-specific feeds
-
-### 5. **Search & Filter**
+### 4. **Search & Filter**
 - Real-time article search
 - Category filtering
 - Query-based article discovery
 - Improved search algorithm with timeout handling
 
-### 6. **Performance Improvements**
+### 5. **Performance Improvements**
 - Pagination support for faster loading
 - Image caching with `cached_network_image`
 - Lazy loading of articles
 - Better error handling and retry logic
 - Timeout handling for slow connections
 
-### 7. **Error Handling**
+### 6. **Error Handling**
 - Comprehensive error messages
 - Network timeout handling
 - API rate limit information
@@ -91,8 +77,6 @@ The QuickNews app has been completely upgraded with modern Flutter best practice
 
 ```yaml
 get: ^4.6.6                          # State management
-firebase_messaging: ^14.6.6          # Push notifications
-permission_handler: ^11.4.4          # Notification permissions
 intl: ^0.19.0                       # Date formatting
 lottie: ^3.2.0                      # Animations (optional)
 ```
@@ -108,8 +92,7 @@ lib/
 ├── models/
 │   └── article.dart                 # Article data model
 ├── services/
-│   ├── news_api_service.dart        # API integration
-│   └── notification_service.dart    # Push notifications
+│   └── news_api_service.dart        # API integration
 ├── views/
 │   ├── home_view.dart               # Main news feed screen
 │   └── article_detail_screen.dart   # Article detail view
@@ -130,12 +113,6 @@ lib/
 ```
 NEWS_API_KEY=your_api_key_here
 ```
-
-### Firebase Setup (Optional but Recommended)
-1. Create Firebase project at https://console.firebase.google.com
-2. Add Firebase to your Flutter project
-3. Enable Cloud Messaging
-4. Update Android and iOS configurations
 
 ### Android Configuration
 Ensure `android/build.gradle.kts` includes Google Play Services.

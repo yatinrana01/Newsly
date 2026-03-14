@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
+import 'controllers/theme_controller.dart';
+import 'themes/app_theme_config.dart';
 import 'views/home_view.dart';
-import 'services/notification_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
+
   // Load environment variables
   await dotenv.load();
-  
-  // Initialize notification service
-  await NotificationService().initialize();
-  
+
+  // Initialize ThemeController before running app
+  Get.put(ThemeController());
+
   runApp(const MyApp());
 }
 
@@ -21,64 +22,71 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
-      title: 'QuickNews',
-      debugShowCheckedModeBanner: false,
-      themeMode: ThemeMode.dark,
-      defaultTransition: Transition.fadeIn,
-      darkTheme: ThemeData(
-        useMaterial3: true,
-        brightness: Brightness.dark,
-        scaffoldBackgroundColor: Colors.black,
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.black,
-          foregroundColor: Colors.white,
-          elevation: 0,
-        ),
-        cardColor: Colors.grey[900],
-        iconTheme: const IconThemeData(color: Colors.white),
-        textTheme: TextTheme(
-          bodyMedium: const TextStyle(color: Colors.white),
-          titleMedium: const TextStyle(color: Colors.white),
-          headlineSmall: const TextStyle(color: Colors.white),
-        ),
-        inputDecorationTheme: InputDecorationTheme(
-          filled: true,
-          fillColor: Colors.grey[800],
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(25)),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(25),
-            borderSide: BorderSide(color: Colors.grey[700]!),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(25),
-            borderSide: const BorderSide(color: Colors.blue),
-          ),
-          hintStyle: const TextStyle(color: Colors.white70),
-          prefixIconColor: Colors.white70,
-        ),
-        elevatedButtonTheme: ElevatedButtonThemeData(
-          style: ElevatedButton.styleFrom(
-            foregroundColor: Colors.white,
-            backgroundColor: Colors.blue,
-            padding: const EdgeInsets.symmetric(
-              horizontal: 32,
-              vertical: 16,
+    return GetBuilder<ThemeController>(
+      builder: (themeController) {
+        return GetMaterialApp(
+          title: 'QuickNews',
+          debugShowCheckedModeBanner: false,
+          themeMode: _getThemeMode(themeController.themeMode.value),
+          theme: AppThemeConfig.getLightTheme(),
+          darkTheme: AppThemeConfig.getDarkTheme(),
+          defaultTransition: Transition.fadeIn,
+          transitionDuration: const Duration(milliseconds: 350),
+          home: const HomeView(),
+          // Error handling for production
+          onUnknownRoute: (settings) {
+            return MaterialPageRoute(
+              builder: (_) => const ErrorScreen(),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  ThemeMode _getThemeMode(dynamic mode) {
+    if (mode == null) return ThemeMode.dark;
+    
+    // Handle AppThemeMode from theme_controller
+    final modeStr = mode.toString();
+    if (modeStr.contains('light')) {
+      return ThemeMode.light;
+    } else if (modeStr.contains('system')) {
+      return ThemeMode.system;
+    } else {
+      return ThemeMode.dark;
+    }
+  }
+}
+
+/// Error Screen for unhandled routes
+class ErrorScreen extends StatelessWidget {
+  const ErrorScreen({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Error'),
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(Icons.error_outline, size: 64, color: Colors.red),
+            const SizedBox(height: 16),
+            const Text(
+              'Page not found',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+            const SizedBox(height: 24),
+            ElevatedButton(
+              onPressed: () => Get.offAll(() => const HomeView()),
+              child: const Text('Go to Home'),
             ),
-          ),
-        ),
-        floatingActionButtonTheme: const FloatingActionButtonThemeData(
-          backgroundColor: Colors.blue,
-          foregroundColor: Colors.white,
-        ),
-        progressIndicatorTheme: const ProgressIndicatorThemeData(
-          color: Colors.blue,
+          ],
         ),
       ),
-      home: const HomeView(),
     );
   }
 }

@@ -4,7 +4,9 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:intl/intl.dart';
+
 import '../models/article.dart';
+import '../themes/app_colors.dart';
 import '../widgets/glassmorphic_widgets.dart';
 
 class ArticleDetailScreen extends StatelessWidget {
@@ -19,6 +21,7 @@ class ArticleDetailScreen extends StatelessWidget {
 
   void _launchURL(BuildContext context) async {
     final uri = Uri.parse(article.url);
+
     try {
       if (await canLaunchUrl(uri)) {
         await launchUrl(uri, mode: LaunchMode.externalApplication);
@@ -52,181 +55,186 @@ class ArticleDetailScreen extends StatelessWidget {
         : "https://via.placeholder.com/600x300?text=No+Image";
 
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: AppColors.scaffoldBackground,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        backgroundColor: Colors.black.withOpacity(0.7),
+        backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: GlassmorphicCard(
-          borderRadius: 8,
-          blur: 10,
-          opacity: 0.15,
-          backgroundColor: Colors.white,
-          padding: EdgeInsets.zero,
-          onTap: () => Get.back(),
-          child: const Icon(
+        leading: IconButton(
+          icon: Icon(
             Icons.arrow_back_ios_new,
-            color: Colors.white,
-            size: 20,
+            color: AppColors.primaryText,
+            size: 18,
           ),
+          onPressed: () => Get.back(),
         ),
         actions: [
-          GlassmorphicCard(
-            borderRadius: 8,
-            blur: 10,
-            opacity: 0.15,
-            backgroundColor: Colors.white,
-            padding: EdgeInsets.zero,
-            onTap: _shareArticle,
-            child: const Icon(
+          IconButton(
+            icon: Icon(
               Icons.share_rounded,
-              color: Colors.white,
+              color: AppColors.primaryText,
               size: 20,
             ),
+            onPressed: _shareArticle,
           ),
-          const SizedBox(width: 12),
         ],
       ),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Hero Image
+
+            /// HERO IMAGE
             Hero(
               tag: tag,
               child: Container(
                 height: 300,
                 width: double.infinity,
-                color: Colors.grey[900],
+                color: AppColors.cardBackground,
                 child: CachedNetworkImage(
                   imageUrl: imageUrl,
                   fit: BoxFit.cover,
                   placeholder: (context, url) => Container(
-                    color: Colors.grey[800],
-                    child: const Center(
+                    color: AppColors.cardBackground,
+                    child: Center(
                       child: CircularProgressIndicator(
-                        valueColor:
-                            AlwaysStoppedAnimation<Color>(Colors.white),
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          AppColors.primaryText,
+                        ),
                       ),
                     ),
                   ),
                   errorWidget: (context, url, error) => Container(
-                    color: Colors.grey[800],
-                    child: const Icon(
+                    color: AppColors.cardBackground,
+                    child: Icon(
                       Icons.broken_image,
-                      color: Colors.white,
+                      color: AppColors.primaryText,
                       size: 80,
                     ),
                   ),
                 ),
               ),
             ),
-            // Content
+
+            /// CONTENT
             Padding(
               padding: const EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Source and Date
-                  GlassmorphicCard(
-                    borderRadius: 12,
-                    blur: 15,
-                    opacity: 0.08,
-                    backgroundColor: Colors.blue,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 10,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          article.source,
-                          style: const TextStyle(
-                            color: Colors.lightBlueAccent,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          _formatDate(article.publishedAt),
-                          style: const TextStyle(
-                            color: Colors.white54,
-                            fontSize: 12,
-                          ),
-                        ),
-                        if (article.author.isNotEmpty) ...[
-                          const SizedBox(height: 4),
-                          Text(
-                            'By ${article.author}',
-                            style: const TextStyle(
-                              color: Colors.white70,
-                              fontSize: 12,
+
+                  /// SOURCE + DATE
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              article.source,
+                              style: TextStyle(
+                                color: AppColors.primaryAccent,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w500,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
-                          ),
-                        ],
-                      ],
-                    ),
+                            const SizedBox(height: 4),
+
+                            Text(
+                              _formatDate(article.publishedAt),
+                              style: TextStyle(
+                                color: AppColors.secondaryText,
+                                fontSize: 12,
+                              ),
+                            ),
+
+                            if (article.author.isNotEmpty) ...[
+                              const SizedBox(height: 4),
+                              Text(
+                                'By ${article.author}',
+                                style: TextStyle(
+                                  color: AppColors.secondaryText,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
+
                   const SizedBox(height: 20),
-                  // Title
+
+                  /// TITLE
                   Text(
                     article.title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                      color: AppColors.primaryText,
                       height: 1.3,
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  // Description
+
+                  const SizedBox(height: 20),
+
+                  /// DESCRIPTION
                   Text(
                     article.description,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
-                      color: Colors.white87,
+                      color: AppColors.primaryText,
                       height: 1.6,
                     ),
                   ),
+
                   const SizedBox(height: 20),
-                  // Content
+
+                  /// CONTENT
                   if (article.content.isNotEmpty)
                     GlassmorphicCard(
                       borderRadius: 12,
                       blur: 15,
                       opacity: 0.08,
-                      backgroundColor: Colors.white,
+                      backgroundColor: AppColors.primaryText,
                       child: Text(
                         article.content,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 15,
-                          color: Colors.white70,
+                          color: AppColors.secondaryText,
                           height: 1.6,
                         ),
                       ),
                     ),
+
                   const SizedBox(height: 24),
-                  // Read Full Article Button
+
+                  /// READ FULL ARTICLE BUTTON
                   SizedBox(
                     width: double.infinity,
                     child: GlassmorphicCard(
                       borderRadius: 12,
                       blur: 15,
                       opacity: 0.2,
-                      backgroundColor: Colors.blue,
+                      backgroundColor: AppColors.primaryAccent,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       onTap: () => _launchURL(context),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
-                        children: const [
-                          Icon(Icons.open_in_browser, color: Colors.white),
-                          SizedBox(width: 10),
+                        children: [
+                          Icon(
+                            Icons.open_in_browser,
+                            color: AppColors.scaffoldBackground,
+                          ),
+                          const SizedBox(width: 10),
                           Text(
                             'Read Full Article',
                             style: TextStyle(
-                              color: Colors.white,
+                              color: AppColors.scaffoldBackground,
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
                             ),
@@ -235,6 +243,7 @@ class ArticleDetailScreen extends StatelessWidget {
                       ),
                     ),
                   ),
+
                   const SizedBox(height: 30),
                 ],
               ),
